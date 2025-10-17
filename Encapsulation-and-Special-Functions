@@ -1,0 +1,35 @@
+class myClass:
+    __privatevar=27;
+    def __privatemeth(self):
+        print("I am inside class myclass")
+    def hello(self):
+        print("Privet variable value: ",myClass.__privatevar)
+foo=myClass()
+foo.hello()
+foo.__privatemeth
+class shoppingcart:
+    def __init__(self,customer_name):
+        self.customer_name=customer_name
+        self.__cart={}
+    def add_item(self,item_name,price):
+        if price>0:
+            self.__cart[item_name]=price
+            print(f"{item_name} added to {self.customer_name}'s cart")
+        else:
+            print("Invalid price.Cannot add item")
+    def remove_item(self,item_name):
+        if item_name in self.__cart:
+            del self.__cart[item_name]
+            print(f"{item_name} removed from cart")
+        else:
+            print("Item not found")
+    def __calculate_total(self):
+        return sum(self. __calculate_total.values())
+    def checkout(self):
+        total=self.__calculate_total()
+        print(f"totyal bill of {self.customer_name}: ${total}")
+cart1=shoppingcart("Zabir")
+cart1.add_item("Mobile",300)
+cart1.add_item("Laptop",500)
+cart1.remove_item("Mobile")
+cart1.checkout()
